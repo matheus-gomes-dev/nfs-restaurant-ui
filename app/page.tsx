@@ -12,9 +12,9 @@ import {
   CardContent,
   Button,
   Grid,
-  Container
+  Container,
+  Divider
 } from '@mui/material';
-import { grey } from '@mui/material/colors';
 import Image from 'next/image';
 
 interface Product {
@@ -111,12 +111,26 @@ export default function Home() {
                     <Typography gutterBottom variant="h5" component="div">
                       {product.name}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {product.description}
-                    </Typography>
-                    <Typography variant="h6" color="text.secondary">
-                      R$ {product.price.toFixed(2)}
-                    </Typography>
+                    <Divider />
+                    <Box className="mt-4" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography variant="body2" color="text.secondary">
+                          {product.description}
+                        </Typography>
+                        <Typography variant="h6" color="text.secondary">
+                          R$ {product.price.toFixed(2)}
+                        </Typography>
+                      </Box>
+                      <Box sx={{ ml: 2 }}>
+                        <Image
+                          src="/tapioca-presunto-queijo.jpeg"
+                          alt={product.name}
+                          width={100}
+                          height={60}
+                          className='rounded-md'
+                        />
+                      </Box>
+                    </Box>
                     <Button
                       variant="contained"
                       fullWidth
