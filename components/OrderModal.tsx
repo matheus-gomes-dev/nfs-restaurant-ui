@@ -41,15 +41,15 @@ const OrderModal: React.FC<OrderModalProps> = ({
 }) => {
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle>Resumo do Pedido</DialogTitle>
+      <DialogTitle color="secondary">Resumo do Pedido</DialogTitle>
       <Divider />
       <DialogContent>
         {cart.map((product, index) => (
-          <Typography key={index} variant="body2">
+          <Typography key={index} variant="body2" color="secondary">
             • {product.name}: R$ {product.price.toFixed(2)}
           </Typography>
         ))}
-        <Typography variant="h6" sx={{ mt: 2 }}>
+        <Typography variant="h6" sx={{ mt: 2 }} color="secondary">
           Total: R$ {total.toFixed(2)}
         </Typography>
         <TextField
@@ -73,7 +73,8 @@ const OrderModal: React.FC<OrderModalProps> = ({
         <Button
           onClick={onConfirm}
           variant="contained"
-          sx={{ mt: 1, backgroundColor: '#27B14C' }}
+          color="primary"
+          sx={{ mt: 1 }}
         >
           Confirmar
         </Button>

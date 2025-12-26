@@ -27,11 +27,11 @@ const NameModal: React.FC<NameModalProps> = ({
 }) => {
   return (
     <Dialog open={open} onClose={() => {}} maxWidth="sm" fullWidth>
-      <DialogTitle>Aloha!</DialogTitle>
+      <DialogTitle color="secondary">Aloha!</DialogTitle>
       <Divider />
       <DialogContent>
         <div className='pb-4'>
-          <Typography variant="body1" sx={{ mb: 2, textAlign: 'justify' }}>
+          <Typography variant="body1" sx={{ mb: 2, textAlign: 'justify' }} color="secondary">
             Antes de começar, por favor informe seu nome para que seu pedido chegue corretamente até você.
           </Typography>
         </div>
@@ -49,7 +49,7 @@ const NameModal: React.FC<NameModalProps> = ({
           variant="contained"
           color="primary"
           disabled={!customerName.trim()}
-          sx={{ mt: 1, backgroundColor: '#27B14C' }}
+          sx={{ mt: 1 }}
         >
           Continuar
         </Button>

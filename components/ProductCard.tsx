@@ -29,16 +29,16 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAdd }) => {
     <div style={{ width: '100%' }}>
       <Card>
         <CardContent>
-          <Typography gutterBottom variant="h5" component="div">
+          <Typography gutterBottom variant="h5" component="div" color="secondary">
             {product.name}
           </Typography>
           <Divider />
           <Box className="mt-4" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <Box sx={{ flex: 1 }}>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="secondary">
                 {product.description}
               </Typography>
-              <Typography variant="h6" color="text.primary">
+              <Typography variant="h6" color="primary">
                 R$ {product.price.toFixed(2)}
               </Typography>
             </Box>
@@ -54,8 +54,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAdd }) => {
           </Box>
           <Button
             variant="contained"
+            color="primary"
             fullWidth
-            sx={{ mt: 1, backgroundColor: '#27B14C' }}
+            sx={{ mt: 1 }}
             onClick={() => onAdd(product)}
           >
             Adicionar ao Pedido

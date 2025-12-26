@@ -95,14 +95,14 @@ export default function Home() {
     <>
       <AppBar position="sticky">
         <Toolbar className='bg-gray-800'>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }} color="white">
             Cardápio
           </Typography>
           {totalOrderValue > 0 && (
             <Button
               variant="contained"
+              color="primary"
               onClick={handleOpenModal}
-              sx={{ backgroundColor: '#27B14C' }}
             >
               Pedir (R$ {totalOrderValue.toFixed(2)})
             </Button>
@@ -120,20 +120,14 @@ export default function Home() {
             aria-label="categorias do cardápio"
             variant="scrollable"
             scrollButtons="auto"
-            slotProps={{
-              indicator: {
-                style: {
-                  backgroundColor: 'oklch(0.21 0.034 264.665)',
-                }
-              },
-            }}
+            indicatorColor="primary"
+            textColor="secondary"
           >
             {categories.map((category, index) => (
               <Tab
                 key={category.value}
                 label={category.label}
                 value={index}
-                style={{ color: 'oklch(0.21 0.034 264.665)' }}
               />
             ))}
           </Tabs>
