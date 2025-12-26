@@ -59,6 +59,8 @@ export default function Home() {
     alert(`${product.name} adicionado ao pedido!`);
   };
 
+  const totalOrderValue = cart.reduce((total, product) => total + product.price, 0);
+
   const currentCategory = categories[tabValue].value;
 
   return (
@@ -68,9 +70,15 @@ export default function Home() {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             Cardápio
           </Typography>
-          <Typography variant="body1">
-            Itens no pedido: {cart.length}
-          </Typography>
+          {totalOrderValue > 0 && (
+            <Button
+              variant="contained"
+              onClick={() => {}}
+              sx={{ backgroundColor: '#27B14C' }}
+            >
+              Pedir (R$ {totalOrderValue.toFixed(2)})
+            </Button>
+          )}
         </Toolbar>
       </AppBar>
       <Container maxWidth="md" sx={{ mt: 2 }}>
@@ -102,7 +110,7 @@ export default function Home() {
             ))}
           </Tabs>
         </Box>
-        <Box sx={{ mt: 2 }}>
+        <Box sx={{ mt: 2 }} className='mb-8'>
           <Grid container spacing={2}>
             {products[currentCategory].map((product) => (
               <div key={product.id} style={{ width: '100%' }}>
