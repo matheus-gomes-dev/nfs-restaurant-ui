@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import OrderModal from '../components/OrderModal';
 import {
   AppBar,
   Toolbar,
@@ -13,12 +14,7 @@ import {
   Button,
   Grid,
   Container,
-  Divider,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField
+  Divider
 } from '@mui/material';
 import Image from 'next/image';
 
@@ -178,45 +174,15 @@ export default function Home() {
           </Grid>
         </Box>
       </Container>
-      <Dialog open={openModal} onClose={handleCloseModal} maxWidth="md" fullWidth>
-        <DialogTitle>Resumo do Pedido</DialogTitle>
-        <Divider />
-        <DialogContent>
-          {cart.map((product, index) => (
-            <Typography key={index} variant="body2">
-              • {product.name}: R$ {product.price.toFixed(2)}
-            </Typography>
-          ))}
-          <Typography variant="h6" sx={{ mt: 2 }}>
-            Total: R$ {totalOrderValue.toFixed(2)}
-          </Typography>
-          <TextField
-            label="Observações (opcional)"
-            multiline
-            rows={3}
-            fullWidth
-            value={observation}
-            onChange={(e) => setObservation(e.target.value)}
-            sx={{ mt: 2 }}
-          />
-        </DialogContent>
-        <DialogActions sx={{ justifyContent: 'center' }} className='mb-4'>
-          <Button
-            onClick={handleCloseModal}
-            variant="contained"
-            sx={{ mt: 1, backgroundColor: '#FFFFFF', color: '#000000' }}
-          >
-            Cancelar
-          </Button>
-          <Button
-            onClick={handleConfirmOrder}
-            variant="contained"
-            sx={{ mt: 1, backgroundColor: '#27B14C' }}
-          >
-            OK
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <OrderModal
+        open={openModal}
+        onClose={handleCloseModal}
+        onConfirm={handleConfirmOrder}
+        cart={cart}
+        total={totalOrderValue}
+        observation={observation}
+        onObservationChange={setObservation}
+      />
     </>
   );
 }
