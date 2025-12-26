@@ -1,7 +1,21 @@
 'use client';
 
 import React, { useState } from 'react';
-import { AppBar, Toolbar, Typography, Tabs, Tab, Box, Card, CardContent, Button, Grid, Container, Row } from '@mui/material';
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  Tabs,
+  Tab,
+  Box,
+  Card,
+  CardContent,
+  Button,
+  Grid,
+  Container
+} from '@mui/material';
+import { grey } from '@mui/material/colors';
+import Image from 'next/image';
 
 interface Product {
   id: number;
@@ -49,10 +63,10 @@ export default function Home() {
 
   return (
     <>
-      <AppBar position="static">
-        <Toolbar>
+      <AppBar position="sticky">
+        <Toolbar className='bg-gray-800'>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            NFS Restaurant
+            Cardápio
           </Typography>
           <Typography variant="body1">
             Itens no pedido: {cart.length}
@@ -60,9 +74,9 @@ export default function Home() {
         </Toolbar>
       </AppBar>
       <Container maxWidth="md" sx={{ mt: 2 }}>
-        <Typography variant="h4" component="h1" gutterBottom>
-          Cardápio
-        </Typography>
+        <div className='flex items-center justify-center'>
+          <Image src="/nfs-logo-removebg.png" alt="NFS Logo" width={200} height={200} />
+        </div>
         <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
           <Tabs
             value={tabValue}
@@ -70,9 +84,21 @@ export default function Home() {
             aria-label="categorias do cardápio"
             variant="scrollable"
             scrollButtons="auto"
+            slotProps={{
+              indicator: {
+                style: {
+                  backgroundColor: 'oklch(0.21 0.034 264.665)',
+                }
+              },
+            }}
           >
             {categories.map((category, index) => (
-              <Tab key={category.value} label={category.label} value={index} />
+              <Tab
+                key={category.value}
+                label={category.label}
+                value={index}
+                style={{ color: 'oklch(0.21 0.034 264.665)' }}
+              />
             ))}
           </Tabs>
         </Box>
@@ -88,14 +114,13 @@ export default function Home() {
                     <Typography variant="body2" color="text.secondary">
                       {product.description}
                     </Typography>
-                    <Typography variant="h6" color="primary">
+                    <Typography variant="h6" color="text.secondary">
                       R$ {product.price.toFixed(2)}
                     </Typography>
                     <Button
                       variant="contained"
-                      color="primary"
                       fullWidth
-                      sx={{ mt: 1 }}
+                      sx={{ mt: 1, backgroundColor: '#27B14C' }}
                       onClick={() => addToCart(product)}
                     >
                       Adicionar ao Pedido
