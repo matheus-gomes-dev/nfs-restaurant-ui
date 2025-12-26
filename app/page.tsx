@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import OrderModal from '../components/OrderModal';
 import ProductCard from '../components/ProductCard';
+import NameModal from '../components/NameModal';
 import {
   AppBar,
   Toolbar,
@@ -50,6 +51,8 @@ export default function Home() {
   const [cart, setCart] = useState<Product[]>([]);
   const [openModal, setOpenModal] = useState(false);
   const [observation, setObservation] = useState('');
+  const [customerName, setCustomerName] = useState(() => localStorage.getItem('customerName') || '');
+  const [openNameModal, setOpenNameModal] = useState(() => !localStorage.getItem('customerName'));
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -77,6 +80,13 @@ export default function Home() {
     setCart([]);
     setObservation('');
     setOpenModal(false);
+  };
+
+  const handleSaveName = () => {
+    if (customerName.trim()) {
+      localStorage.setItem('customerName', customerName);
+      setOpenNameModal(false);
+    }
   };
 
   const currentCategory = categories[tabValue].value;
@@ -136,6 +146,12 @@ export default function Home() {
           </Grid>
         </Box>
       </Container>
+      <NameModal
+        open={openNameModal}
+        customerName={customerName}
+        onNameChange={setCustomerName}
+        onSave={handleSaveName}
+      />
       <OrderModal
         open={openModal}
         onClose={handleCloseModal}
