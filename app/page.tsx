@@ -17,7 +17,8 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
-  DialogActions
+  DialogActions,
+  TextField
 } from '@mui/material';
 import Image from 'next/image';
 
@@ -30,15 +31,15 @@ interface Product {
 }
 
 const categories = [
-  { label: 'Pratos Principais', value: 'main' },
+  { label: 'Lanches', value: 'main' },
   { label: 'Bebidas', value: 'drinks' },
   { label: 'Sobremesas', value: 'desserts' },
 ];
 
 const products: Record<string, Product[]> = {
   main: [
-    { id: 1, name: 'Frango Grelhado', description: 'Frango grelhado com legumes', price: 25.00, image: 'https://via.placeholder.com/300x140?text=Frango+Grelhado' },
-    { id: 2, name: 'Macarrão à Bolonhesa', description: 'Macarrão com molho de carne', price: 20.00, image: 'https://via.placeholder.com/300x140?text=Macarrao+Bolonhesa' },
+    { id: 1, name: 'Tapioca Presunto e Queijo', description: 'Tapioca na manteiga recheada com presunto e queijo', price: 12.00, image: 'https://via.placeholder.com/300x140?text=Frango+Grelhado' },
+    { id: 2, name: 'Tapioca com Ovo', description: 'Macarrão com molho de carne', price: 20.00, image: 'https://via.placeholder.com/300x140?text=Macarrao+Bolonhesa' },
   ],
   drinks: [
     { id: 3, name: 'Refrigerante', description: 'Coca-Cola 350ml', price: 5.00, image: 'https://via.placeholder.com/300x140?text=Refrigerante' },
@@ -54,6 +55,7 @@ export default function Home() {
   const [tabValue, setTabValue] = useState(0);
   const [cart, setCart] = useState<Product[]>([]);
   const [openModal, setOpenModal] = useState(false);
+  const [observation, setObservation] = useState('');
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -75,8 +77,10 @@ export default function Home() {
   };
 
   const handleConfirmOrder = () => {
-    alert('Pedido confirmado! Total: R$ ' + totalOrderValue.toFixed(2));
+    const message = observation ? `Pedido confirmado! Total: R$ ${totalOrderValue.toFixed(2)}\nObservação: ${observation}` : `Pedido confirmado! Total: R$ ${totalOrderValue.toFixed(2)}`;
+    alert(message);
     setCart([]);
+    setObservation('');
     setOpenModal(false);
   };
 
@@ -178,13 +182,22 @@ export default function Home() {
         <Divider />
         <DialogContent>
           {cart.map((product, index) => (
-            <Typography key={index} variant="body1">
-              • {product.name} - R$ {product.price.toFixed(2)}
+            <Typography key={index} variant="body2">
+              • {product.name}: R$ {product.price.toFixed(2)}
             </Typography>
           ))}
-          <Typography variant="h6" sx={{ mt: 3 }}>
+          <Typography variant="h6" sx={{ mt: 2 }}>
             Total: R$ {totalOrderValue.toFixed(2)}
           </Typography>
+          <TextField
+            label="Observações (opcional)"
+            multiline
+            rows={3}
+            fullWidth
+            value={observation}
+            onChange={(e) => setObservation(e.target.value)}
+            sx={{ mt: 2 }}
+          />
         </DialogContent>
         <DialogActions sx={{ justifyContent: 'center' }} className='mb-4'>
           <Button
