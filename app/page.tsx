@@ -1,65 +1,112 @@
-import Image from "next/image";
+'use client';
+
+import React, { useState } from 'react';
+import { AppBar, Toolbar, Typography, Tabs, Tab, Box, Card, CardContent, Button, Grid, Container, Row } from '@mui/material';
+
+interface Product {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  image: string;
+}
+
+const categories = [
+  { label: 'Pratos Principais', value: 'main' },
+  { label: 'Bebidas', value: 'drinks' },
+  { label: 'Sobremesas', value: 'desserts' },
+];
+
+const products: Record<string, Product[]> = {
+  main: [
+    { id: 1, name: 'Frango Grelhado', description: 'Frango grelhado com legumes', price: 25.00, image: 'https://via.placeholder.com/300x140?text=Frango+Grelhado' },
+    { id: 2, name: 'Macarrão à Bolonhesa', description: 'Macarrão com molho de carne', price: 20.00, image: 'https://via.placeholder.com/300x140?text=Macarrao+Bolonhesa' },
+  ],
+  drinks: [
+    { id: 3, name: 'Refrigerante', description: 'Coca-Cola 350ml', price: 5.00, image: 'https://via.placeholder.com/300x140?text=Refrigerante' },
+    { id: 4, name: 'Suco Natural', description: 'Suco de laranja', price: 7.00, image: 'https://via.placeholder.com/300x140?text=Suco+Natural' },
+  ],
+  desserts: [
+    { id: 5, name: 'Pudim', description: 'Pudim de leite', price: 10.00, image: 'https://via.placeholder.com/300x140?text=Pudim' },
+    { id: 6, name: 'Sorvete', description: 'Sorvete de baunilha', price: 8.00, image: 'https://via.placeholder.com/300x140?text=Sorvete' },
+  ],
+};
 
 export default function Home() {
+  const [tabValue, setTabValue] = useState(0);
+  const [cart, setCart] = useState<Product[]>([]);
+
+  const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+    setTabValue(newValue);
+  };
+
+  const addToCart = (product: Product) => {
+    setCart([...cart, product]);
+    alert(`${product.name} adicionado ao pedido!`);
+  };
+
+  const currentCategory = categories[tabValue].value;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <AppBar position="static">
+        <Toolbar>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            NFS Restaurant
+          </Typography>
+          <Typography variant="body1">
+            Itens no pedido: {cart.length}
+          </Typography>
+        </Toolbar>
+      </AppBar>
+      <Container maxWidth="md" sx={{ mt: 2 }}>
+        <Typography variant="h4" component="h1" gutterBottom>
+          Cardápio
+        </Typography>
+        <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <Tabs
+            value={tabValue}
+            onChange={handleTabChange}
+            aria-label="categorias do cardápio"
+            variant="scrollable"
+            scrollButtons="auto"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            {categories.map((category, index) => (
+              <Tab key={category.value} label={category.label} value={index} />
+            ))}
+          </Tabs>
+        </Box>
+        <Box sx={{ mt: 2 }}>
+          <Grid container spacing={2}>
+            {products[currentCategory].map((product) => (
+              <div key={product.id} style={{ width: '100%' }}>
+                <Card>
+                  <CardContent>
+                    <Typography gutterBottom variant="h5" component="div">
+                      {product.name}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {product.description}
+                    </Typography>
+                    <Typography variant="h6" color="primary">
+                      R$ {product.price.toFixed(2)}
+                    </Typography>
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      fullWidth
+                      sx={{ mt: 1 }}
+                      onClick={() => addToCart(product)}
+                    >
+                      Adicionar ao Pedido
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            ))}
+          </Grid>
+        </Box>
+      </Container>
+    </>
   );
 }
