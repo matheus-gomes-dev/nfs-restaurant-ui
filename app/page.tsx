@@ -63,7 +63,6 @@ export default function Home() {
 
   const addToCart = (product: Product) => {
     setCart([...cart, product]);
-    alert(`${product.name} adicionado ao pedido!`);
   };
 
   const totalOrderValue = cart.reduce((total, product) => total + product.price, 0);
@@ -73,6 +72,8 @@ export default function Home() {
   };
 
   const handleCloseModal = () => {
+    setCart([]);
+    setObservation('');
     setOpenModal(false);
   };
 
@@ -148,7 +149,7 @@ export default function Home() {
                         <Typography variant="body2" color="text.secondary">
                           {product.description}
                         </Typography>
-                        <Typography variant="h6" color="text.secondary">
+                        <Typography variant="h6" color="text.primary">
                           R$ {product.price.toFixed(2)}
                         </Typography>
                       </Box>
