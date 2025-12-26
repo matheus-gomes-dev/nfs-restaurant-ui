@@ -13,7 +13,11 @@ import {
   Button,
   Grid,
   Container,
-  Divider
+  Divider,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions
 } from '@mui/material';
 import Image from 'next/image';
 
@@ -49,6 +53,7 @@ const products: Record<string, Product[]> = {
 export default function Home() {
   const [tabValue, setTabValue] = useState(0);
   const [cart, setCart] = useState<Product[]>([]);
+  const [openModal, setOpenModal] = useState(false);
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -60,6 +65,20 @@ export default function Home() {
   };
 
   const totalOrderValue = cart.reduce((total, product) => total + product.price, 0);
+
+  const handleOpenModal = () => {
+    setOpenModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setOpenModal(false);
+  };
+
+  const handleConfirmOrder = () => {
+    alert('Pedido confirmado! Total: R$ ' + totalOrderValue.toFixed(2));
+    setCart([]);
+    setOpenModal(false);
+  };
 
   const currentCategory = categories[tabValue].value;
 
@@ -73,7 +92,7 @@ export default function Home() {
           {totalOrderValue > 0 && (
             <Button
               variant="contained"
-              onClick={() => {}}
+              onClick={handleOpenModal}
               sx={{ backgroundColor: '#27B14C' }}
             >
               Pedir (R$ {totalOrderValue.toFixed(2)})
@@ -154,6 +173,36 @@ export default function Home() {
           </Grid>
         </Box>
       </Container>
+      <Dialog open={openModal} onClose={handleCloseModal} maxWidth="md" fullWidth>
+        <DialogTitle>Resumo do Pedido</DialogTitle>
+        <Divider />
+        <DialogContent>
+          {cart.map((product, index) => (
+            <Typography key={index} variant="body1">
+              • {product.name} - R$ {product.price.toFixed(2)}
+            </Typography>
+          ))}
+          <Typography variant="h6" sx={{ mt: 3 }}>
+            Total: R$ {totalOrderValue.toFixed(2)}
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ justifyContent: 'center' }} className='mb-4'>
+          <Button
+            onClick={handleCloseModal}
+            variant="contained"
+            sx={{ mt: 1, backgroundColor: '#FFFFFF', color: '#000000' }}
+          >
+            Cancelar
+          </Button>
+          <Button
+            onClick={handleConfirmOrder}
+            variant="contained"
+            sx={{ mt: 1, backgroundColor: '#27B14C' }}
+          >
+            OK
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 }
