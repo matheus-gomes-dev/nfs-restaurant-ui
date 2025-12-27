@@ -37,7 +37,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAdd }) => {
             </Box>
             <Box sx={{ ml: 2 }}>
               <Image
-                src="/tapioca-presunto-queijo.jpeg"
+                src={product.imgSrc}
                 alt={product.name}
                 width={100}
                 height={60}

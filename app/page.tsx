@@ -11,7 +11,7 @@ export default async function Page() {
   const productsData = await productsResponse.json()
   const productsList: Product[] = productsData
     .map((product: Product) => ({ ...product, id: product?._id }))
-    .map((product: Product) => _pick(product, ['id', 'name', 'description', 'price', 'image', 'category']))
+    .map((product: Product) => _pick(product, ['id', 'name', 'description', 'price', 'imgSrc', 'category']))
   const products = _groupBy(productsList, 'category')
   return <MainPage customerName={customerName ? customerName.value : null} products={products} />
 }
