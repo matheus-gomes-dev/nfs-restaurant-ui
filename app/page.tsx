@@ -9,7 +9,9 @@ export default async function Page() {
   const customerName = cookieStore.get('customerName')
   const productsResponse = await fetch(`https://nfs-api.onrender.com/products`)
   const productsData = await productsResponse.json()
-  const productsList: Product[] = productsData.map((product: Product) => _pick(product, ['id', 'name', 'description', 'price', 'image', 'category']))
+  const productsList: Product[] = productsData
+    .map((product: Product) => ({ ...product, id: product?._id }))
+    .map((product: Product) => _pick(product, ['id', 'name', 'description', 'price', 'image', 'category']))
   const products = _groupBy(productsList, 'category')
   return <MainPage customerName={customerName ? customerName.value : null} products={products} />
 }

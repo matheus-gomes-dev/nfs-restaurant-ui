@@ -11,14 +11,7 @@ import {
   Divider,
   TextField
 } from '@mui/material';
-
-interface Product {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-}
+import { Product } from '@/types/products';
 
 interface OrderModalProps {
   open: boolean;
@@ -45,7 +38,7 @@ const OrderModal: React.FC<OrderModalProps> = ({
       <Divider />
       <DialogContent>
         {cart.map((product, index) => (
-          <Typography key={index} variant="body2" color="secondary">
+          <Typography key={`${product.id}-${index}`} variant="body2" color="secondary">
             • {product.name}: R$ {product.price.toFixed(2)}
           </Typography>
         ))}
