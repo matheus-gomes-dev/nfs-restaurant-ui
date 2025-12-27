@@ -18,6 +18,7 @@ import {
 import Image from 'next/image';
 import { setCookie } from 'cookies-next';
 import WelcomeModal from './WelcomeModal';
+import { ToastContainer, toast } from 'react-toastify';
 
 interface Product {
   id: number;
@@ -66,6 +67,20 @@ export default function MainPage({ customerName }: MainPageProps) {
   };
 
   const addToCart = (product: Product) => {
+    toast.success("Item adicionado!", {
+      autoClose: 1500,
+      position: "top-right",
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: false,
+      draggable: false,
+      progress: undefined,
+      theme: "dark",
+      style: {
+        position: 'relative',
+        top: '60px',
+      }
+    });
     setCart([...cart, product]);
   };
 
@@ -168,6 +183,7 @@ export default function MainPage({ customerName }: MainPageProps) {
         customerName={customerNameState}
         onClose={() => setOpenWelcomeModal(false)}
       />
+      <ToastContainer />
     </>
   );
 }
