@@ -29,8 +29,8 @@ const WelcomeModal: React.FC<NameModalProps> = ({
       <DialogContent>
         <div className='pb-4'>
           <Typography variant="body1" sx={{ mb: 2, textAlign: 'justify' }} color="secondary">
-            Seja bem vindo à Natal Free Surf, {customerName}! Aproveite nosso cardápio e não deixe faltar a energia do surf!
-            Para fazer seu pedido é simples: adicione os items que desejar e, quando finalizar, basta clicar no botão ao topo para pedir.
+            Boas vindas à Natal Free Surf, {customerName}! Aproveite nosso cardápio e não deixe faltar a energia do surf!
+            Para fazer seu pedido é simples: adicione os itens que desejar e, quando finalizar, basta clicar no botão ao topo para pedir.
             Bom apetite e boas ondas! 🤙🌊
           </Typography>
         </div>

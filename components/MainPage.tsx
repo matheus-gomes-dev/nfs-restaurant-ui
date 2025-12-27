@@ -20,41 +20,21 @@ import { setCookie } from 'cookies-next';
 import WelcomeModal from './WelcomeModal';
 import { ToastContainer, toast } from 'react-toastify';
 import OrderReceivedModal from './OrderReceivedModal';
-
-interface Product {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-}
+import { Product } from '@/types/products';
+import _get from 'lodash/get';
 
 interface MainPageProps {
   customerName: string | null;
+  products: Record<string, Product[]>;
 }
 
 const categories = [
-  { label: 'Lanches', value: 'main' },
-  { label: 'Bebidas', value: 'drinks' },
-  { label: 'Sobremesas', value: 'desserts' },
+  { label: 'Lanches', value: 'lanches', id: '1' },
+  { label: 'Açaí', value: 'açaí', id: '2' },
+  { label: 'Bebidas', value: 'bebidas', id: '3' },
 ];
 
-const products: Record<string, Product[]> = {
-  main: [
-    { id: 1, name: 'Tapioca Presunto e Queijo', description: 'Tapioca na manteiga recheada com presunto e queijo', price: 12.00, image: 'https://via.placeholder.com/300x140?text=Frango+Grelhado' },
-    { id: 2, name: 'Tapioca com Ovo', description: 'Macarrão com molho de carne', price: 20.00, image: 'https://via.placeholder.com/300x140?text=Macarrao+Bolonhesa' },
-  ],
-  drinks: [
-    { id: 3, name: 'Refrigerante', description: 'Coca-Cola 350ml', price: 5.00, image: 'https://via.placeholder.com/300x140?text=Refrigerante' },
-    { id: 4, name: 'Suco Natural', description: 'Suco de laranja', price: 7.00, image: 'https://via.placeholder.com/300x140?text=Suco+Natural' },
-  ],
-  desserts: [
-    { id: 5, name: 'Pudim', description: 'Pudim de leite', price: 10.00, image: 'https://via.placeholder.com/300x140?text=Pudim' },
-    { id: 6, name: 'Sorvete', description: 'Sorvete de baunilha', price: 8.00, image: 'https://via.placeholder.com/300x140?text=Sorvete' },
-  ],
-};
-
-export default function MainPage({ customerName }: MainPageProps) {
+export default function MainPage({ customerName, products }: MainPageProps) {
   const [tabValue, setTabValue] = useState(0);
   const [cart, setCart] = useState<Product[]>([]);
   const [openModal, setOpenModal] = useState(false);
@@ -149,7 +129,7 @@ export default function MainPage({ customerName }: MainPageProps) {
           >
             {categories.map((category, index) => (
               <Tab
-                key={category.value}
+                key={`category-${category.id}`}
                 label={category.label}
                 value={index}
               />
@@ -158,7 +138,7 @@ export default function MainPage({ customerName }: MainPageProps) {
         </Box>
         <Box sx={{ mt: 2 }} className='mb-8'>
           <Grid container spacing={2}>
-            {products[currentCategory].map((product) => (
+            {_get(products, [currentCategory], []).map((product) => (
               <ProductCard key={product.id} product={product} onAdd={addToCart} />
             ))}
           </Grid>

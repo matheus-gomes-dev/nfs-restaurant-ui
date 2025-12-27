@@ -10,14 +10,7 @@ import {
   Divider
 } from '@mui/material';
 import Image from 'next/image';
-
-interface Product {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-}
+import { Product } from '@/types/products';
 
 interface ProductCardProps {
   product: Product;
