@@ -22,6 +22,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import OrderReceivedModal from './OrderReceivedModal';
 import { Product } from '@/types/products';
 import _get from 'lodash/get';
+import { toastConfig } from '@/constants';
 
 interface MainPageProps {
   customerName: string | null;
@@ -50,20 +51,7 @@ export default function MainPage({ customerName, products }: MainPageProps) {
   };
 
   const addToCart = (product: Product) => {
-    toast.success("Item adicionado!", {
-      autoClose: 1500,
-      position: "top-right",
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: false,
-      draggable: false,
-      progress: undefined,
-      theme: "dark",
-      style: {
-        position: 'relative',
-        top: '60px',
-      }
-    });
+    toast.success("Item adicionado!", toastConfig);
     setCart([...cart, product]);
   };
 
@@ -100,20 +88,7 @@ export default function MainPage({ customerName, products }: MainPageProps) {
       setOpenOrderReceivedModal(true);
     } catch (error) {
       setLoadingOrder(false);
-      toast.error("Erro ao enviar o pedido!", {
-        autoClose: 1500,
-        position: "top-right",
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: false,
-        draggable: false,
-        progress: undefined,
-        theme: "dark",
-        style: {
-          position: 'relative',
-          top: '60px',
-        }
-      });
+      toast.error("Erro ao enviar o pedido!", toastConfig);
       console.error('Error submitting order:', error);
     }
   };
