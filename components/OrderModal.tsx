@@ -49,7 +49,7 @@ const OrderModal: React.FC<OrderModalProps> = ({
             • {product.name}: R$ {product.price.toFixed(2)}
           </Typography>
         ))}
-        <Typography variant="h6" sx={{ mt: 2 }} color="secondary">
+        <Typography variant="h6" sx={{ mt: 2 }} color="primary">
           Total: R$ {total.toFixed(2)}
         </Typography>
         <TextField
