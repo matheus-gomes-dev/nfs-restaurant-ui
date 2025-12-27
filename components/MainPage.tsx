@@ -19,6 +19,7 @@ import Image from 'next/image';
 import { setCookie } from 'cookies-next';
 import WelcomeModal from './WelcomeModal';
 import { ToastContainer, toast } from 'react-toastify';
+import OrderReceivedModal from './OrderReceivedModal';
 
 interface Product {
   id: number;
@@ -61,6 +62,7 @@ export default function MainPage({ customerName }: MainPageProps) {
   const [customerNameState, setCustomerName] = useState(customerName || '');
   const [openNameModal, setOpenNameModal] = useState(!customerName);
   const [openWelcomeModal, setOpenWelcomeModal] = useState(!!customerName);
+  const [openOrderReceivedModal, setOpenOrderReceivedModal] = useState(false);
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -97,11 +99,10 @@ export default function MainPage({ customerName }: MainPageProps) {
   };
 
   const handleConfirmOrder = () => {
-    const message = observation ? `Pedido confirmado! Total: R$ ${totalOrderValue.toFixed(2)}\nObservação: ${observation}` : `Pedido confirmado! Total: R$ ${totalOrderValue.toFixed(2)}`;
-    alert(message);
     setCart([]);
     setObservation('');
     setOpenModal(false);
+    setOpenOrderReceivedModal(true);
   };
 
   const handleSaveName = () => {
@@ -182,6 +183,11 @@ export default function MainPage({ customerName }: MainPageProps) {
         open={openWelcomeModal}
         customerName={customerNameState}
         onClose={() => setOpenWelcomeModal(false)}
+      />
+      <OrderReceivedModal
+        open={openOrderReceivedModal}
+        customerName={customerNameState}
+        onClose={() => setOpenOrderReceivedModal(false)}
       />
       <ToastContainer />
     </>
