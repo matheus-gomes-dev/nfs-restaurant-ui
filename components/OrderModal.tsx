@@ -15,22 +15,24 @@ import { Product } from '@/types/products';
 
 interface OrderModalProps {
   open: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
+  loading: boolean;
   cart: Product[];
   total: number;
   observation: string;
   onObservationChange: (value: string) => void;
+  onClose: () => void;
+  onConfirm: () => void;
 }
 
 const OrderModal: React.FC<OrderModalProps> = ({
   open,
-  onClose,
-  onConfirm,
+  loading,
   cart,
   total,
   observation,
-  onObservationChange
+  onObservationChange,
+  onClose,
+  onConfirm,
 }) => {
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
@@ -68,6 +70,7 @@ const OrderModal: React.FC<OrderModalProps> = ({
           variant="contained"
           color="primary"
           sx={{ mt: 1 }}
+          loading={loading}
         >
           Confirmar
         </Button>

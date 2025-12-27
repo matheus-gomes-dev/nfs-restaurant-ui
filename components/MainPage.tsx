@@ -43,6 +43,7 @@ export default function MainPage({ customerName, products }: MainPageProps) {
   const [openNameModal, setOpenNameModal] = useState(!customerName);
   const [openWelcomeModal, setOpenWelcomeModal] = useState(!!customerName);
   const [openOrderReceivedModal, setOpenOrderReceivedModal] = useState(false);
+  const [loadingOrder, setLoadingOrder] = useState(false);
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -78,11 +79,43 @@ export default function MainPage({ customerName, products }: MainPageProps) {
     setOpenModal(false);
   };
 
-  const handleConfirmOrder = () => {
-    setCart([]);
-    setObservation('');
-    setOpenModal(false);
-    setOpenOrderReceivedModal(true);
+  const handleConfirmOrder = async () => {
+    setLoadingOrder(true);
+    try {
+      await fetch('https://nfs-api.onrender.com/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: customerNameState,
+          comment: observation,
+          items: cart.map((product) => (product.id)),
+        }),
+      })
+      setLoadingOrder(false);
+      setCart([]);
+      setObservation('');
+      setOpenModal(false);
+      setOpenOrderReceivedModal(true);
+    } catch (error) {
+      setLoadingOrder(false);
+      toast.error("Erro ao enviar o pedido!", {
+        autoClose: 1500,
+        position: "top-right",
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: false,
+        draggable: false,
+        progress: undefined,
+        theme: "dark",
+        style: {
+          position: 'relative',
+          top: '60px',
+        }
+      });
+      console.error('Error submitting order:', error);
+    }
   };
 
   const handleSaveName = () => {
@@ -158,6 +191,7 @@ export default function MainPage({ customerName, products }: MainPageProps) {
         total={totalOrderValue}
         observation={observation}
         onObservationChange={setObservation}
+        loading={loadingOrder}
       />
       <WelcomeModal
         open={openWelcomeModal}
