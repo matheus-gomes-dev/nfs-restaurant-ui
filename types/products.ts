@@ -5,5 +5,5 @@ export interface Product {
   description: string;
   price: number;
   imgSrc: string;
-  category: string;
+  category: 'lanches' | 'açaí' | 'bebidas';
 }
