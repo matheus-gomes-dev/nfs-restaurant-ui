@@ -37,7 +37,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAdd }) => {
             </Box>
             <Box sx={{ ml: 2 }}>
               <Image
-                src={product.imgSrc}
+                src={product.imgSrc ?? '/menu-item-fallback-image.png'}
                 alt={product.name}
                 width={100}
                 height={60}
