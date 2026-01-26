@@ -33,6 +33,7 @@ const categories = [
   { label: 'Lanches', value: 'lanches', id: '1' },
   { label: 'Açaí', value: 'açaí', id: '2' },
   { label: 'Bebidas', value: 'bebidas', id: '3' },
+  { label: 'Sobremesas', value: 'sobremesas', id: '4' },
 ];
 
 export default function MainPage({ customerName, products }: MainPageProps) {
