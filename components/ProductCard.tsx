@@ -37,8 +37,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAdd }) => {
             </Box>
             <Box sx={{ ml: 2 }}>
               <Image
-                src={product.imgSrc ?? '/menu-item-fallback-image.png'}
                 alt={product.name}
+                src={product.imgSrc ?? '/menu-item-fallback-image.png'}
                 width={100}
                 height={60}
                 className='rounded-md'
